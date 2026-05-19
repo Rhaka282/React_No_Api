@@ -1,36 +1,104 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🔄 UniConvert – Kalkulator Konversi Unit & Mata Uang
 
-## Getting Started
+> Aplikasi konversi unit & mata uang real-time yang dibangun dengan **Next.js 16** & **TypeScript**. Semua data bersifat **statis (hardcoded)** — tidak memerlukan koneksi API apapun.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
+![License](https://img.shields.io/badge/license-MIT-green)
+
+---
+
+## ✨ Fitur Utama
+
+| Fitur | Keterangan |
+|---|---|
+| 🌡️ **Konversi Suhu** | Celsius, Fahrenheit, Kelvin, Rankine |
+| ⚖️ **Konversi Berat** | mg, gram, kg, ton, pound, stone, ounce |
+| 📏 **Konversi Panjang** | mm, cm, m, km, inci, kaki, yard, mil, nautikal |
+| 💱 **Konversi Mata Uang** | 15 mata uang (IDR, USD, EUR, GBP, JPY, dll.) |
+| 🗺️ **Konversi Luas** | mm², cm², m², km², hektar, acre, dll. |
+| 🚀 **Konversi Kecepatan** | m/s, km/h, mph, knot, fps, Mach |
+| ⚡ **Real-time** | Hasil muncul langsung saat mengetik (via useEffect) |
+| ⇄ **Swap Unit** | Tukar unit asal & tujuan dengan satu klik |
+| ⎘ **Salin Hasil** | Copy hasil konversi ke clipboard |
+| 📊 **Referensi Cepat** | Tampil 4 unit sekaligus untuk perbandingan cepat |
+
+---
+
+## 🛠️ Teknologi
+
+- **Framework**: Next.js 16 (App Router)
+- **Bahasa**: TypeScript
+- **Styling**: CSS Modules (Vanilla CSS, tanpa Tailwind)
+- **State Management**: React useState + useEffect (built-in)
+- **Font**: Google Fonts – Inter & Space Grotesk
+- **API**: Tidak ada — semua rumus & kurs hardcoded
+
+---
+
+## 🚀 Cara Menjalankan Lokal
 
 ```bash
+# 1. Clone repository
+git clone https://github.com/<username>/unit-converter.git
+cd unit-converter
+
+# 2. Install dependencies
+npm install
+
+# 3. Jalankan dev server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# 4. Buka browser di http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📁 Struktur Proyek
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+unit-converter/
+├── src/
+│   ├── app/
+│   │   ├── globals.css        # Design tokens & CSS variables
+│   │   ├── layout.tsx         # Root layout + SEO metadata
+│   │   └── page.tsx           # Entry point halaman utama
+│   ├── components/
+│   │   ├── ConverterCard.tsx  # Komponen utama konverter
+│   │   └── ConverterCard.module.css
+│   └── lib/
+│       └── conversions.ts     # Semua rumus & data konversi (hardcoded)
+└── package.json
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 💡 Konsep Pembelajaran
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **useState** – Manajemen state untuk input, unit aktif, dan hasil
+- **useEffect** – Trigger kalkulasi ulang setiap kali state berubah (real-time)
+- **Form Input Handling** – Input angka, dropdown select, dan validasi
+- **TypeScript** – Interface, type alias, dan function typing
+- **CSS Modules** – Scoped styling tanpa library
+- **Next.js App Router** – Struktur modern dengan layout.tsx & page.tsx
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 💱 Kurs Mata Uang (Hardcoded, Mei 2025)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Semua kurs relatif terhadap **USD**:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Mata Uang | Kode | Per 1 USD |
+|---|---|---|
+| Rupiah Indonesia | IDR | ~15,924 |
+| Euro | EUR | ~0.922 |
+| Pound Sterling | GBP | ~0.787 |
+| Yen Jepang | JPY | ~156 |
+| Dolar Singapura | SGD | ~1.36 |
+| Ringgit Malaysia | MYR | ~4.67 |
+
+---
+
+## 📝 Lisensi
+
+MIT © 2025
